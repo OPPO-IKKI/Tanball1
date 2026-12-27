@@ -1,0 +1,10 @@
+name: test
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          KEY: ${{ secrets.API_KEY }}
+        run: |
+          curl -s -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/standings?league=39&season=2026" | head -c 1500
