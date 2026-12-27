@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ทันบอล</title>
+<meta name="claude:search" content="ตัวอย่างแอพข่าวฟุตบอลภาษาไทย มีข่าว ผลบอล ตารางคะแนน และโปรแกรมถ่ายทอด ใช้ข้อมูลสมมติ">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#141a2e;--mute:#5d6480;--top:#1746c9;--hi:#3ddc84;--red:#d7263d;--line:#dde1ee;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1324;--card:#1a2038;--ink:#eef0fa;--mute:#a3a9c4;--line:#2c3454;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1324;--card:#1a2038;--ink:#eef0fa;--mute:#a3a9c4;--line:#2c3454;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Anuphan,sans-serif}
+.app{max-width:480px;margin:auto;padding-bottom:84px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:linear-gradient(120deg,#0f2f94,var(--top));color:#fff;padding:12px 16px;border-bottom:4px solid var(--red)}th{background:var(--top);color:#fff}td:first-child{color:#12a35b;font-weight:700}
+h1{margin:0;font-size:24px}header small{opacity:.85}
+.row{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px}
+button{font:inherit;cursor:pointer}
+details summary{cursor:pointer;font-weight:600}
+.m{color:var(--mute);font-size:13px}
+.match{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.match b{background:var(--red);color:#fff;border-radius:6px;padding:2px 10px}
+.match span:first-child{text-align:right}
+table{width:100%;border-collapse:collapse;background:var(--card)}td,th{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line)}td:nth-child(2),th:nth-child(2){text-align:left}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;color:var(--mute);padding:14px 0}
+nav button[aria-selected="true"]{color:var(--ink);font-weight:700;box-shadow:inset 0 3px var(--red)}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>ทันบอล</h1><small>ตัวอย่าง: ทีมและข่าวทั้งหมดเป็นข้อมูลสมมติ</small></header>
+<main id="v"></main>
+</div>
+<nav id="n"></nav>
+<script>
+const news=[["ซื้อขาย","ช้างเหนือ ยูไนเต็ด ยื่นข้อเสนอคว้ากองหน้าดาวรุ่ง","สโมสรยื่นข้อเสนอรอบแรกแล้ว คาดรู้ผลภายในสัปดาห์นี้","10 นาที","พรีเมียร์ลีก"],["ทั่วไป","กัปตันท่าเรือ ซิตี้ หายเจ็บ พร้อมลงเกมหน้า","กลับมาซ้อมเต็มรูปแบบกับทีมเมื่อเช้านี้","45 นาที","ไทยลีก"],["ซื้อขาย","เสือใต้ เอฟซี ต่อสัญญาผู้รักษาประตูอีก 3 ปี","เจ้าตัวยืนยันอยากอยู่ช่วยทีมต่อ","2 ชั่วโมง","ลาลีกา"]];
+const tv=[["19:00","ช้างเหนือ – เสือใต้","ช่องสมมติ 1"],["21:30","ท่าเรือ – ดอยสูง","แอพสมมติ สปอร์ต"]];
+const V={
+"ข่าว":f=>'<div style="display:flex;overflow-x:auto;padding-right:12px;white-space:nowrap">'+["ทั้งหมด","พรีเมียร์ลีก","ลาลีกา","เซเรียอา","บุนเดสลีกา","ลีกเอิง","ไทยลีก","แชมเปี้ยนส์ลีก","ซื้อขาย","ทั่วไป"].map(c=>`<button data-f="${c}" style="margin:10px 0 10px 12px;padding:5px 14px;border-radius:20px;border:1px solid var(--line);background:${c==f?"var(--hi)":"var(--card)"};color:${c==f?"#141a2e":"var(--ink)"};flex:none">${c}</button>`).join("")+"</div>"+(news.filter(x=>f=="ทั้งหมด"||x[0]==f||x[4]==f).length?"":'<div class="row m">ยังไม่มีข่าวตัวอย่างในหมวดนี้</div>')+news.filter(x=>f=="ทั้งหมด"||x[0]==f||x[4]==f).map(x=>`<details class="row"><summary>${x[1]}</summary><p>${x[2]}</p></details><div class="row m">${x[0]}, ${x[3]}ที่แล้ว</div>`).join(""),
+"ผลบอล":()=>[["ช้างเหนือ","2 - 1","ดอยสูง","จบเกม"],["เสือใต้","0 - 0","ท่าเรือ","นาที 63"]].map(x=>`<div class="row"><div class="match"><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div><div class="m" style="text-align:center">${x[3]}</div></div>`).join(""),
+"ตาราง":()=>{const chips=(a,cur,key)=>'<div style="display:flex;overflow-x:auto;white-space:nowrap;padding:8px 12px 0">'+a.map(c=>`<button data-${key}="${c}" style="flex:none;margin-right:8px;padding:5px 14px;border-radius:20px;border:1px solid var(--line);background:${c==cur?"var(--hi)":"var(--card)"};color:${c==cur?"#141a2e":"var(--ink)"}">${c}</button>`).join("")+"</div>";const L=["พรีเมียร์ลีก","ลาลีกา","เซเรียอา","บุนเดสลีกา","ลีกเอิง","ไทยลีก","แชมเปี้ยนส์ลีก"],i=L.indexOf(lg),T=["ช้างเหนือ","ท่าเรือ","เสือใต้","ดอยสูง"].map((t,k,a)=>a[(k+i)%4]),head=st=="ตารางคะแนน"?["ทีม","แข่ง","แต้ม"]:["ผู้เล่น (สมมติ)","ทีม",st=="ดาวซัลโว"?"ประตู":"แอสซิสต์"],rows=T.map((t,k)=>st=="ตารางคะแนน"?[t,15,34-k*5]:["นักเตะ "+"กขคง"[k],t,(st=="ดาวซัลโว"?14:9)-k*2]);return chips(L,lg,"l")+chips(["ตารางคะแนน","ดาวซัลโว","แอสซิสต์"],st,"s")+'<table style="margin-top:10px"><tr><th>#</th>'+head.map(h=>`<th>${h}</th>`).join("")+"</tr>"+rows.map((r,k)=>`<tr><td>${k+1}</td>`+r.map(c=>`<td>${c}</td>`).join("")+"</tr>").join("")+"</table>"},
+"ถ่ายทอด":()=>tv.map(x=>`<div class="row"><b>${x[0]} น.</b> ${x[1]}<div class="m">ดูได้ที่ ${x[2]}</div></div>`).join("")};
+let tab="ข่าว",f="ทั้งหมด",lg="พรีเมียร์ลีก",st="ตารางคะแนน";
+function draw(){v.innerHTML=V[tab](f);n.innerHTML=Object.keys(V).map(k=>`<button data-t="${k}" aria-selected="${k==tab}">${k}</button>`).join("")}
+const v=document.getElementById("v"),n=document.getElementById("n");
+document.addEventListener("click",e=>{const d=e.target.dataset;if(d.t){tab=d.t;scrollTo(0,0)}else if(d.f)f=d.f;else if(d.l)lg=d.l;else if(d.s)st=d.s;else return;draw()});
+draw();
+</script>
+</body>
+</html>
